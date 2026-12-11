@@ -282,9 +282,14 @@ def build_toy(design: dict, res: int = DEFAULT_RES, turn_to_fit: bool = True, fr
         dropped = int(sizes.sum() - sizes[keep])
         occ = lab == keep
         near_keep = ndimage.binary_dilation(occ, iterations=2)
-        filled = np.where(occ, filled, np.where(near_keep, np.maximum(filled, 1e-6), np.maximum(filled, 2 * cell)))
+        filled = np.where(occ, filled, np.where(near_keep, np.maximum(filled, 0.05 * cell), np.maximum(filled, 2 * cell)))
         stats["dropped_voxels"] = dropped
 
+    # No grid point may sit exactly on the surface: there, two neighbouring triangles can
+    # each put a corner on the same spot, which an STL file can't tell apart. Nudging such
+    # values outward moves the surface by under 0.1% of a cell.
+    eps = 1e-3 * cell
+    filled = np.where(np.abs(filled) < eps, eps, filled)
     verts, faces, _, _ = marching_cubes(filled, level=0.0, spacing=(cell, cell, cell))
     verts = verts + np.array([axes[0][0], axes[1][0], axes[2][0]])
     seam = axes[2][k0]

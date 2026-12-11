@@ -1,6 +1,13 @@
-  500/10000 done, 0 failed, 117s
-  FAIL seed 4434685559153913 i=678: MouldError: mould failed checks: top_closed 0s
-  1000/10000 done, 1 failed, 234s
-  1500/10000 done, 1 failed, 346s
-  2000/10000 done, 1 failed, 464s
-  2500/10000 done, 1 failed, 580s
+  500/10000 done, 0 failed, 115s
+  1000/10000 done, 0 failed, 231s
+  1500/10000 done, 0 failed, 344s
+  2000/10000 done, 0 failed, 461s
+  2500/10000 done, 0 failed, 579s
+  3000/10000 done, 0 failed, 699s
+  3500/10000 done, 0 failed, 819s
+  4000/10000 done, 0 failed, 938s
+  FAIL seed 4038605012266039 i=4346: MouldError: mould failed checks: bottom_stl_safe 0s
+  4500/10000 done, 1 failed, 1056s
+  5000/10000 done, 1 failed, 1173s
+  FAIL seed 5599411105977227 i=5197: slow 1.072s
+  FAIL seed 6716251095766300 i=5200: slow 1.058s
