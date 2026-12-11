@@ -28,6 +28,10 @@ import numpy as np
 from .shapes import REACH, SHAPES, limb
 
 MAX_PIECES = 40
+# Far from a piece, its bounding-sphere distance stands in for the exact one. That stand-in
+# must never reach the zone where the surface is built or textures push it (about 0.1 units
+# on a toy 2 units across), so exact distances are used within this margin.
+CULL_MARGIN = 0.2
 
 
 class DesignError(ValueError):
@@ -178,7 +182,7 @@ def evaluate(nd, pts, want_weights=False):
     d = np.full(len(pts), np.inf)
     weights = {}
     if soft:
-        ds = np.stack([piece_distance(p, pts, margin=12 * p["soft"] * 0.5 + 0.02) for p in soft])
+        ds = np.stack([piece_distance(p, pts, margin=12 * p["soft"] * 0.5 + CULL_MARGIN) for p in soft])
         ks = np.array([p["soft"] for p in soft])[:, None] * 0.5
         m = ds.min(axis=0)
         w = np.exp(-(ds - m) / ks)
@@ -189,7 +193,7 @@ def evaluate(nd, pts, want_weights=False):
             for i, p in enumerate(soft):
                 weights[id(p)] = w[i] / f
     for p in crisp:
-        dc = piece_distance(p, pts, margin=0.02)
+        dc = piece_distance(p, pts, margin=CULL_MARGIN)
         if want_weights:
             wins = dc < d
             for k in weights:
@@ -199,7 +203,7 @@ def evaluate(nd, pts, want_weights=False):
     if presses:
         dp = np.full(len(pts), np.inf)
         for p in presses:
-            dp = np.minimum(dp, piece_distance(p, pts, margin=p["soft"] + 0.02))
+            dp = np.minimum(dp, piece_distance(p, pts, margin=p["soft"] + CULL_MARGIN))
         k = max(np.mean([p["soft"] for p in presses]) * 0.5, 1e-4)
         # smooth max(d, -dp)
         h = np.clip(0.5 - 0.5 * (d + dp) / k, 0, 1)

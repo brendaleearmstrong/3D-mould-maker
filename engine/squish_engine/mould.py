@@ -120,7 +120,7 @@ def largest_size(toy_lo, toy_hi, size_mm, bed) -> float:
     return float(np.floor(a))
 
 
-def _vent_points(toy: Toy, pour_xy, pour_r, max_vents=8):
+def _vent_points(toy: Toy, pour_xy, pour_r, max_vents=8, nudge=0.0):
     tm = toy.top_map
     x0, y0, cell = toy.top_xy
     filled = np.where(np.isnan(tm), -1e9, tm)
@@ -129,7 +129,7 @@ def _vent_points(toy: Toy, pour_xy, pour_r, max_vents=8):
     idx = np.argwhere(peaks)
     pts = []
     for ix, iy in idx:
-        x, y = x0 + (ix + 0.29) * cell, y0 + (iy + 0.43) * cell
+        x, y = x0 + (ix + 0.29 + nudge) * cell, y0 + (iy + 0.43 - nudge) * cell
         if np.hypot(x - pour_xy[0], y - pour_xy[1]) < pour_r * 2.5:
             continue
         pts.append((float(tm[ix, iy]), float(x), float(y)))
@@ -213,30 +213,41 @@ def _make_once(design: dict, printer_bed=None, res=None, keep_meshes=True) -> Mo
     top_plain = cavity_block.trim_by_plane((0, 0, 1), 0.0)
     bottom_plain = cavity_block.trim_by_plane((0, 0, -1), 0.0)
 
-    corners, pr, ph = pin_layout(lo, hi, w)
-    pins = [_cyl(x, y, 0, ph, pr, pr * 0.85) for (x, y) in corners]
-    holes = [_cyl(x, y, -0.01, ph + 0.5, pr + PIN_CLEARANCE_MM, pr * 0.85 + PIN_CLEARANCE_MM)
-             for (x, y) in corners]
-    bottom = mf.Manifold.batch_boolean([bottom_plain, *pins], mf.OpType.Add)
-
-    # Pour funnel over the toy's highest point, and air vents over every other high spot,
-    # so no air is trapped in a pocket.
     tm = toy.top_map
     x0, y0, cell = toy.top_xy
     ix, iy = np.unravel_index(np.nanargmax(tm), tm.shape)
-    px, py, pz = x0 + (ix + 0.37) * cell, y0 + (iy + 0.21) * cell, float(tm[ix, iy])
     rf = float(np.clip(0.06 * size, 2.5, 6.0))
     funnel_h = min(w * 0.6, 8.0)
-    cutters = holes + [
-        _cyl(px, py, pz - 1.5, hi[2] - pz + 2.0, rf),
-        _cyl(px, py, hi[2] - funnel_h, funnel_h + 0.01, rf, rf * 2.0),
-    ]
     rv = float(max(0.8, 0.012 * size))
-    vents = _vent_points(toy, (px, py), rf)
-    for vz, vx, vy in vents:
-        cutters.append(_cyl(vx, vy, vz - 1.0, hi[2] - vz + 2.0, rv, rv, 12))
-    top = top_plain - mf.Manifold.batch_boolean(cutters, mf.OpType.Add)
-    top = _drop_slivers(top, facts, "top")
+    corners, pr, ph = pin_layout(lo, hi, w)
+
+    def halves_for(attempt):
+        # Each attempt turns the cylinders and nudges the holes a little, in case a corner
+        # of a cutter lands exactly on a corner of the toy (rare; caught by the STL check).
+        tw = 7.31 + 13.7 * attempt
+        nud = 0.37 + 0.19 * attempt
+        pins = [_cyl(x, y, 0, ph, pr, pr * 0.85, twist=tw) for (x, y) in corners]
+        holes = [_cyl(x, y, -0.01, ph + 0.5, pr + PIN_CLEARANCE_MM, pr * 0.85 + PIN_CLEARANCE_MM, twist=tw)
+                 for (x, y) in corners]
+        bottom = mf.Manifold.batch_boolean([bottom_plain, *pins], mf.OpType.Add)
+        # Pour funnel over the toy's highest point, and air vents over every other high
+        # spot, so no air is trapped in a pocket.
+        px, py, pz = x0 + (ix + nud) * cell, y0 + (iy + 0.21 + 0.11 * attempt) * cell, float(tm[ix, iy])
+        cutters = holes + [
+            _cyl(px, py, pz - 1.5, hi[2] - pz + 2.0, rf, twist=tw),
+            _cyl(px, py, hi[2] - funnel_h, funnel_h + 0.01, rf, rf * 2.0, twist=tw),
+        ]
+        vents = _vent_points(toy, (px, py), rf, nudge=0.13 * attempt)
+        for vz, vx, vy in vents:
+            cutters.append(_cyl(vx, vy, vz - 1.0, hi[2] - vz + 2.0, rv, rv, 12, twist=tw))
+        top = _drop_slivers(top_plain - mf.Manifold.batch_boolean(cutters, mf.OpType.Add), facts, "top")
+        return top, bottom, (px, py), vents
+
+    for attempt in range(3):
+        top, bottom, (px, py), vents = halves_for(attempt)
+        if _stl_safe(top)["ok"] and _stl_safe(bottom)["ok"]:
+            break
+    facts["cutter_attempts"] = attempt + 1
     t2 = time.perf_counter()
 
     halves = [Half("top", top), Half("bottom", bottom)]

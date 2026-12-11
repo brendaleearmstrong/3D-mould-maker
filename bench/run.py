@@ -96,6 +96,9 @@ def main():
     with ProcessPoolExecutor(max_workers=args.workers, initializer=warm_up) as ex:
         for n, rec in enumerate(ex.map(one, jobs, chunksize=4), 1):
             results.append(rec)
+            if not rec["ok"]:
+                why = rec.get("error") or ("slow" if not rec.get("fast") else "check/read-back")
+                print(f"  FAIL seed {rec['seed']} i={rec['i']}: {why} {round(rec.get('seconds', 0), 3)}s", flush=True)
             if n % 500 == 0 or n == len(jobs):
                 bad = sum(not r["ok"] for r in results)
                 print(f"  {n}/{len(jobs)} done, {bad} failed, {time.time() - started:.0f}s", flush=True)
