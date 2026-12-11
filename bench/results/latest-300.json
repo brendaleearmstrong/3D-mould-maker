@@ -1,0 +1,232 @@
+{
+  "designs": 300,
+  "passed": false,
+  "designs_passed": 270,
+  "watertight_halves_read_back": 550,
+  "slowest_ms": 1496,
+  "median_ms": 308,
+  "p99_ms": 1226,
+  "over_1s": 5,
+  "worst_cavity_volume_pct": 0.0,
+  "worst_surface_volume_pct": 0.9978,
+  "fill_added": {
+    "designs_over_1pct": 217,
+    "max_pct": 111.89
+  },
+  "textured": 169,
+  "squished": 71,
+  "workers": 2,
+  "wall_seconds": 65.9,
+  "failures": [
+    {
+      "seed": 2400479058610452,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 8402176835533794,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 7511925096443045,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 2687190584516642,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 483839750356703,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 8841459076742537,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 7765377341967307,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 4629625300123652,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 3414954912899993,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 526102543713185,
+      "error": null,
+      "seconds": 1.495554201999994,
+      "engine_ok": true,
+      "readback_ok": true
+    },
+    {
+      "seed": 117843877461081,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 1386066396099452,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 4756955760075516,
+      "error": null,
+      "seconds": 1.1087865450000436,
+      "engine_ok": true,
+      "readback_ok": true
+    },
+    {
+      "seed": 6444377911688286,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 496584108881783,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 8336819257246761,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 2566513831377045,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 6823611849314274,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 3653178569580153,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 8343410797612020,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 7993964485240293,
+      "error": null,
+      "seconds": 1.3232115439999461,
+      "engine_ok": true,
+      "readback_ok": true
+    },
+    {
+      "seed": 7929852363767772,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 963496472478623,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 2564588934592395,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 8785649574923343,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 2416181210742268,
+      "error": null,
+      "seconds": 1.3373334739999336,
+      "engine_ok": true,
+      "readback_ok": true
+    },
+    {
+      "seed": 6021100495461094,
+      "error": null,
+      "seconds": 1.1916779509999742,
+      "engine_ok": true,
+      "readback_ok": true
+    },
+    {
+      "seed": 2129312523155914,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 1227477305852648,
+      "error": "MouldError: mould failed checks: surface_volume",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    },
+    {
+      "seed": 6110769432854940,
+      "error": "MouldError: mould failed checks: top_stl_safe",
+      "seconds": null,
+      "engine_ok": null,
+      "readback_ok": null
+    }
+  ]
+}
