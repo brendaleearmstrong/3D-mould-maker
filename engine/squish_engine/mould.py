@@ -171,10 +171,14 @@ def build_checked_toy(design: dict, res=None):
     return toy, toy_m
 
 
-def _drop_slivers(m: mf.Manifold, facts: dict, name: str, limit_mm3: float = 2.0) -> mf.Manifold:
+def _drop_slivers(m: mf.Manifold, facts: dict, name: str) -> mf.Manifold:
+    """Loose crumbs of mould plastic (cut free between the funnel, vents and toy) would just
+    fall out of a print, so they are removed and counted. Anything bigger than 0.5% of the
+    half is kept, and then the half fails its one-piece check: that would be a real split."""
     parts = m.decompose()
     if len(parts) <= 1:
         return m
+    limit_mm3 = max(2.0, 0.005 * max(p.volume() for p in parts))
     keep = [p for p in parts if p.volume() >= limit_mm3]
     if len(keep) == len(parts):
         return m
