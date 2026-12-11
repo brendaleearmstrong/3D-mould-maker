@@ -335,14 +335,22 @@ MIN_THICK_MM = 1.6
 
 
 def _thin_parts(occ, cell_mm):
+    """Warn about real spikes and threads: material thinner than MIN_THICK_MM that sticks
+    out more than a little way from the solid core. A tapered rim (a pillow's edge, a
+    rounded corner) stays close to the core and is not reported."""
     r = int(np.ceil(MIN_THICK_MM / 2 / cell_mm))
     if r < 1:
         return None
     st = ndimage.generate_binary_structure(3, 1)
-    opened = ndimage.binary_opening(occ, structure=st, iterations=r)
-    lost = np.count_nonzero(occ & ~opened)
-    # Surface voxels always shift a little; only warn about real spikes and threads.
-    if lost * cell_mm ** 3 > 0.02 * np.count_nonzero(occ) * cell_mm ** 3 and lost > 200:
+    core = ndimage.binary_opening(occ, structure=st, iterations=r)
+    lost = occ & ~core
+    if np.count_nonzero(lost) < 20:
+        return None
+    if not core.any():
+        return (f"The whole toy is thinner than {MIN_THICK_MM} mm in places and may tear. Make it thicker.")
+    far = ndimage.distance_transform_edt(~core) > (2 * r + 2)
+    spikes = np.count_nonzero(lost & far)
+    if spikes * cell_mm ** 3 > 1.0:  # more than about 1 mm3 of thin material far from the core
         return (f"Some parts are thinner than {MIN_THICK_MM} mm and may tear or not fill. "
                 "Make thin arms, tails or lines thicker.")
     return None

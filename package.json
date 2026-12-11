@@ -1,0 +1,35 @@
+{
+  "name": "squishie-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "3D Squishie Design Lab: kids design squishies, the engine makes two-part printable moulds.",
+  "scripts": {
+    "setup": "npm install && npm --prefix web install && npm run db:migrate",
+    "doctor": "node scripts/doctor.mjs",
+    "db:migrate": "node db/migrate.mjs",
+    "db:migrations": "node db/migrate.mjs --status",
+    "db:map": "node db/map.mjs",
+    "engine": "python3 engine/service.py",
+    "api": "node server/index.mjs",
+    "dev": "node scripts/dev.mjs",
+    "web:build": "npm --prefix web run build",
+    "test": "npm run test:py && npm run test:node",
+    "test:py": "python3 -m pytest -q engine/tests",
+    "test:node": "vitest run",
+    "test:e2e": "playwright test",
+    "bench": "python3 bench/run.py --count 10000 --workers 2",
+    "bench:quick": "python3 bench/run.py --count 100 --workers 2",
+    "toys": "python3 engine/examples.py",
+    "look": "node scripts/look.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "vitest": "^3.0.0"
+  }
+}

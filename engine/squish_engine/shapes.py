@@ -157,4 +157,4 @@ SHAPES = {
 
 # Radius of a sphere around each shape in its own space, used for bounds.
 REACH = {"ball": 1.02, "egg": 1.32, "capsule": 1.02, "rounded_box": 1.42, "doughnut": 1.02,
-         "heart": 1.25, "star": 1.15, "cylinder": 1.16, "cone": 1.45, "drop": 1.02, "dome": 1.02}
+         "heart": 1.25, "star": 1.15, "cylinder": 1.16, "cone": 1.45, "drop": 1.02, "dome": 1.15}

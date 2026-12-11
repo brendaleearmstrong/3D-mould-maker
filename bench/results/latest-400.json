@@ -1,42 +1,28 @@
 {
   "designs": 400,
   "passed": false,
-  "designs_passed": 397,
+  "designs_passed": 399,
   "watertight_halves_read_back": 800,
-  "slowest_ms": 1455,
-  "median_ms": 394,
-  "p99_ms": 843,
-  "over_1s": 3,
+  "slowest_ms": 1019,
+  "median_ms": 345,
+  "p99_ms": 681,
+  "over_1s": 1,
   "worst_cavity_volume_pct": 0.0,
-  "worst_surface_volume_pct": 1.1083,
-  "surface_within_1pct": 397,
+  "worst_surface_volume_pct": 1.522,
+  "surface_within_1pct": 396,
   "fill_added": {
-    "designs_over_1pct": 227,
+    "designs_over_1pct": 229,
     "max_pct": 31.44
   },
   "textured": 245,
   "squished": 83,
   "workers": 2,
-  "wall_seconds": 94.8,
+  "wall_seconds": 83.5,
   "failures": [
     {
-      "seed": 4285955867277971,
+      "seed": 3775369131968081,
       "error": null,
-      "seconds": 1.0442661120000594,
-      "engine_ok": true,
-      "readback_ok": true
-    },
-    {
-      "seed": 8336819257246761,
-      "error": null,
-      "seconds": 1.0777841279998484,
-      "engine_ok": true,
-      "readback_ok": true
-    },
-    {
-      "seed": 8988357648218308,
-      "error": null,
-      "seconds": 1.454988763000074,
+      "seconds": 1.018865083999998,
       "engine_ok": true,
       "readback_ok": true
     }

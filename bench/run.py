@@ -30,6 +30,20 @@ from squish_engine.seeds import bench_seeds, random_design  # noqa: E402
 
 LIMIT_S = 1.0
 
+WARM_UP_DESIGN = {"size_mm": 40, "texture": {"name": "stone"}, "pieces": [
+    {"shape": "ball", "size": 0.8, "soft": 0.2},
+    {"shape": "limb", "at": [0.5, 0, 0], "points": [[0, 0, 0], [0.5, 0, 0.3]], "radii": [0.15, 0.1], "soft": 0.1}]}
+
+
+def warm_up():
+    """Each worker makes one throwaway mould first, as the live engine does when it starts,
+    so first-use costs (loading compiled code) are not charged to a benchmark design.
+    It is not one of the counted designs."""
+    from squish_engine.textures import warm_up as tw
+    tw()
+    make_mould(WARM_UP_DESIGN)
+    make_mould(dict(WARM_UP_DESIGN, squish=0.4))
+
 
 def one(args):
     i, seed, out_dir, keep = args
@@ -79,7 +93,7 @@ def main():
     jobs = [(i, s, args.out, args.keep) for i, s in enumerate(seeds)]
     started = time.time()
     results = []
-    with ProcessPoolExecutor(max_workers=args.workers) as ex:
+    with ProcessPoolExecutor(max_workers=args.workers, initializer=warm_up) as ex:
         for n, rec in enumerate(ex.map(one, jobs, chunksize=4), 1):
             results.append(rec)
             if n % 500 == 0 or n == len(jobs):
@@ -120,6 +134,7 @@ def summarise(results, wall, args):
         "textured": sum(1 for r in results if r.get("texture")),
         "squished": sum(1 for r in results if r.get("squish")),
         "workers": args.workers,
+        "timing_note": "each design is timed from seed to both STL files written, with the workers running side by side; each worker makes one uncounted warm-up mould first",
         "wall_seconds": round(wall, 1),
         "failures": [{k: r.get(k) for k in ("seed", "error", "seconds", "engine_ok", "readback_ok")} for r in failures[:30]],
     }

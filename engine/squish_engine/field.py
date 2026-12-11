@@ -64,7 +64,7 @@ def normalise(design: dict) -> dict:
     out = []
     for raw in pieces:
         shape = raw.get("shape")
-        if shape not in SHAPES and shape != "limb":
+        if shape not in SHAPES and shape not in ("limb", "drawing"):
             raise DesignError(f"unknown shape: {shape}")
         p = {
             "shape": shape,
@@ -87,6 +87,12 @@ def normalise(design: dict) -> dict:
             if pts.ndim != 2 or pts.shape[1] != 3 or len(pts) < 2 or len(rad) != len(pts):
                 raise DesignError("a limb needs 2+ points and one radius per point")
             p["points"], p["radii"] = pts, rad
+        if shape == "drawing":
+            from . import drawing
+            for k in ("outline", "lines", "puff", "line_depth", "line_width"):
+                if k in raw:
+                    p[k] = raw[k]
+            p["_drawing"] = drawing.prepare(p)
         out.append(p)
         if raw.get("mirror") == "x":
             m = dict(p)
@@ -104,6 +110,8 @@ def normalise(design: dict) -> dict:
         p["Rt"] = R.T
         if p["shape"] == "limb":
             reach = float(np.max(np.linalg.norm(p["points"], axis=1) + p["radii"]))
+        elif p["shape"] == "drawing":
+            reach = 1.15 * 1.415 + 0.05
         else:
             reach = REACH[p["shape"]]
         p["reach"] = reach * float(np.max(p["size"])) + p["soft"]
@@ -140,6 +148,9 @@ def piece_distance(p, pts, margin=None):
     q = q / size
     if p["shape"] == "limb":
         d = limb(q, p["points"], p["radii"])
+    elif p["shape"] == "drawing":
+        from .drawing import distance as drawing_distance
+        d = drawing_distance(q, p)
     else:
         d = SHAPES[p["shape"]](q)
     return d * float(np.min(p["size"]))
