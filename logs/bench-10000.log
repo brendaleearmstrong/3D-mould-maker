@@ -1,13 +1,43 @@
-  500/10000 done, 0 failed, 115s
-  1000/10000 done, 0 failed, 231s
-  1500/10000 done, 0 failed, 344s
-  2000/10000 done, 0 failed, 461s
-  2500/10000 done, 0 failed, 579s
-  3000/10000 done, 0 failed, 699s
-  3500/10000 done, 0 failed, 819s
-  4000/10000 done, 0 failed, 938s
-  FAIL seed 4038605012266039 i=4346: MouldError: mould failed checks: bottom_stl_safe 0s
-  4500/10000 done, 1 failed, 1056s
-  5000/10000 done, 1 failed, 1173s
-  FAIL seed 5599411105977227 i=5197: slow 1.072s
-  FAIL seed 6716251095766300 i=5200: slow 1.058s
+  500/10000 done, 0 failed, 122s
+  1000/10000 done, 0 failed, 247s
+  1500/10000 done, 0 failed, 363s
+  2000/10000 done, 0 failed, 486s
+  2500/10000 done, 0 failed, 609s
+  3000/10000 done, 0 failed, 731s
+  3500/10000 done, 0 failed, 851s
+  4000/10000 done, 0 failed, 972s
+  4500/10000 done, 0 failed, 1092s
+  5000/10000 done, 0 failed, 1216s
+  5500/10000 done, 0 failed, 1340s
+  6000/10000 done, 0 failed, 1458s
+  6500/10000 done, 0 failed, 1578s
+  7000/10000 done, 0 failed, 1702s
+  7500/10000 done, 0 failed, 1826s
+  8000/10000 done, 0 failed, 1948s
+  8500/10000 done, 0 failed, 2071s
+  9000/10000 done, 0 failed, 2193s
+  9500/10000 done, 0 failed, 2313s
+  10000/10000 done, 0 failed, 2433s
+{
+  "designs": 10000,
+  "passed": true,
+  "designs_passed": 10000,
+  "watertight_halves_read_back": 20000,
+  "slowest_ms": 960,
+  "median_ms": 408,
+  "p99_ms": 754,
+  "over_1s": 0,
+  "worst_cavity_volume_pct": 0.0,
+  "worst_surface_volume_pct": 1.5538,
+  "surface_within_1pct": 9996,
+  "fill_added": {
+    "designs_over_1pct": 5936,
+    "max_pct": 39.45
+  },
+  "textured": 5934,
+  "squished": 2072,
+  "workers": 2,
+  "timing_note": "each design is timed from seed to both STL files written, with the workers running side by side; each worker makes one uncounted warm-up mould first",
+  "wall_seconds": 2432.8,
+  "failures": []
+}

@@ -1,0 +1,23 @@
+{
+  "designs": 10000,
+  "passed": true,
+  "designs_passed": 10000,
+  "watertight_halves_read_back": 20000,
+  "slowest_ms": 960,
+  "median_ms": 408,
+  "p99_ms": 754,
+  "over_1s": 0,
+  "worst_cavity_volume_pct": 0.0,
+  "worst_surface_volume_pct": 1.5538,
+  "surface_within_1pct": 9996,
+  "fill_added": {
+    "designs_over_1pct": 5936,
+    "max_pct": 39.45
+  },
+  "textured": 5934,
+  "squished": 2072,
+  "workers": 2,
+  "timing_note": "each design is timed from seed to both STL files written, with the workers running side by side; each worker makes one uncounted warm-up mould first",
+  "wall_seconds": 2432.8,
+  "failures": []
+}
